@@ -9,6 +9,10 @@ out
 dist
 *.tsbuildinfo
 
+# generated prisma client and zod schemas
+src/libs/db/src/generated
+src/libs/db/src/generated-zod
+
 # env
 .env
 .env.*

@@ -1,0 +1,16 @@
+{
+  "name": "@plinth/elysia-errors",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "peerDependencies": {
+    "elysia": ">= 2.0.0-rc.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "elysia": "2.0.0-rc.4",
+    "typescript": "^5.9.3"
+  }
+}

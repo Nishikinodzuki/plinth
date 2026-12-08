@@ -1,0 +1,15 @@
+{
+  "name": "@plinth/treaty",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@plinth/api": "workspace:*"
+  },
+  "peerDependencies": {
+    "@elysia/eden": "2.0.0-rc.1",
+    "elysia": "2.0.0-rc.4"
+  }
+}
