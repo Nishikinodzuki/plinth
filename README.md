@@ -136,6 +136,7 @@ Ports and URLs are hardcoded on purpose. When renaming the project, update:
 | `bun run build` | Build web and admin |
 | `bun run start` | Start API, web and admin after a build |
 | `bun run check` | Type-check server, web and admin |
+| `bun run test` | Run unit tests |
 | `bun run lint` | Lint web and admin |
 | `bun run db:up` | Start local Postgres |
 | `bun run db:down` | Stop local Postgres |
@@ -147,6 +148,11 @@ Ports and URLs are hardcoded on purpose. When renaming the project, update:
 | `bun run admin:seed` | Create or promote an admin user |
 
 `bun run start` requires `bun run build` first.
+
+## Tests
+
+`bun run test` runs the schema and treaty unit tests. They do not need a
+database. CI runs the same tests together with `check`, `lint` and `build`.
 
 ## Project structure
 
