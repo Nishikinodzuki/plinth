@@ -18,6 +18,6 @@ export const errors = new Elysia({ name: 'errors' }).onError(
 // `AnyElysia` instead of `Elysia`: Elysia 2 declares its generics as
 // `const in out`, so an instance with routes/error hooks is not assignable
 // to `Elysia` with default generics.
-export function useErrors<T extends AnyElysia>(app: T): T {
+export const useErrors = <T extends AnyElysia>(app: T): T => {
     return app.use(errors) as unknown as T
 }

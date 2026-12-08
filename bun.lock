@@ -88,11 +88,9 @@
         "@plinth/elysia-errors": "workspace:*",
         "@plinth/site": "workspace:*",
         "better-auth": "1.7.20",
+        "elysia": "2.0.0-rc.7",
         "pino": "^10.4.0",
         "zod": "4.6.7",
-      },
-      "peerDependencies": {
-        "elysia": "2.0.0-rc.7",
       },
     },
     "src/web": {
