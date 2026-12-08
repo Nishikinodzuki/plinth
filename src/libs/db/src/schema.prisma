@@ -87,12 +87,6 @@ model Verification {
     @@map("verification")
 }
 
-model AppConfig {
-    id              Int      @id @default(1)
-    maintenanceMode Boolean  @default(false)
-    updatedAt       DateTime @updatedAt
-}
-
 model Note {
     id        String   @id @default(cuid())
     title     String
