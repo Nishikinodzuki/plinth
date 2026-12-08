@@ -24,7 +24,7 @@ while accepting any Elysia instance.
 import { defineError } from "@plinth/elysia-errors"
 
 export const NoteNotFound = defineError("NOTE_NOT_FOUND", 404, () => ({
-  message: "Заметка не найдена",
+  message: "Note not found",
 }))
 ```
 

@@ -21,7 +21,7 @@ export const getErrorMessage = (error: ApiErrorLike) =>
   error?.value?.detail ??
   error?.value?.message ??
   error?.value?.title ??
-  "Не удалось выполнить запрос";
+  "Request failed";
 
 export const getErrorStatus = (error: ApiErrorLike) =>
   error?.value?.status ?? error?.status ?? null;
