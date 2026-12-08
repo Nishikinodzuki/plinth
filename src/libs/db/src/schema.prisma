@@ -1,9 +1,7 @@
 generator zod {
-    provider         = "zod-prisma-types"
+    provider         = "prisma-zod-generator"
     output           = "./generated-zod"
     useMultipleFiles = false
-    createInputTypes = false
-    createModelTypes = true
 }
 
 generator client {

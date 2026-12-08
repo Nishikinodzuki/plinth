@@ -4,14 +4,14 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./zod": "./src/generated-zod/index.ts"
+    "./zod": "./src/generated-zod/schemas.ts"
   },
   "scripts": {
-    "generate": "prisma generate && bun scripts/fix-zod.ts",
+    "generate": "prisma generate",
     "migrate": "prisma migrate dev",
     "deploy": "prisma migrate deploy",
     "studio": "prisma studio",
-    "postinstall": "prisma generate && bun scripts/fix-zod.ts"
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
@@ -20,6 +20,6 @@
   },
   "devDependencies": {
     "prisma": "7.10.1",
-    "zod-prisma-types": "3.3.11"
+    "prisma-zod-generator": "3.3.1"
   }
 }
