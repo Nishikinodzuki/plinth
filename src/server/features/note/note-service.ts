@@ -1,14 +1,18 @@
 import { isRecordNotFoundError } from "@plinth/db";
 import { NoteNotFound } from "../errors";
-import { toAdminNoteDto, toPublicNoteDto } from "./note";
 import { noteRepository } from "./note-repository";
-import type { NoteCreateInput, NoteUpdateInput } from "./note-schema";
+import {
+  adminNoteSchema,
+  publicNoteSchema,
+  type NoteCreateInput,
+  type NoteUpdateInput,
+} from "./note-schema";
 
 export const noteService = {
   async listPublic(limit?: number) {
     const notes = await noteRepository.listPublic(limit);
 
-    return notes.map(toPublicNoteDto);
+    return notes.map((note) => publicNoteSchema.parse(note));
   },
 
   async findPublic(id: string) {
@@ -18,13 +22,13 @@ export const noteService = {
       return new NoteNotFound();
     }
 
-    return toPublicNoteDto(note);
+    return publicNoteSchema.parse(note);
   },
 
   async listAdmin() {
     const notes = await noteRepository.listAdmin();
 
-    return notes.map(toAdminNoteDto);
+    return notes.map((note) => adminNoteSchema.parse(note));
   },
 
   async findAdmin(id: string) {
@@ -34,7 +38,7 @@ export const noteService = {
       return new NoteNotFound();
     }
 
-    return toAdminNoteDto(note);
+    return adminNoteSchema.parse(note);
   },
 
   async create(authorId: string, input: NoteCreateInput) {
@@ -45,14 +49,14 @@ export const noteService = {
       published: input.published ?? false,
     });
 
-    return toAdminNoteDto(note);
+    return adminNoteSchema.parse(note);
   },
 
   async update(id: string, input: NoteUpdateInput) {
     try {
       const note = await noteRepository.update(id, input);
 
-      return toAdminNoteDto(note);
+      return adminNoteSchema.parse(note);
     } catch (error) {
       if (isRecordNotFoundError(error)) {
         return new NoteNotFound();
