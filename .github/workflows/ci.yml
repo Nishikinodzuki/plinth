@@ -34,5 +34,37 @@ jobs:
       - run: bun run db:generate
       - run: bun run check
       - run: bun run lint
-      - run: bun run build
       - run: bun run test
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - name: Cache Bun
+        uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+
+      - run: bun install --frozen-lockfile
+      - run: bun run db:generate
+      - run: bun run build:web
+      - run: bun run build:admin
+      - run: bun run build:api
+
+      - name: Pack API binaries
+        run: tar -czf dist/api-binaries.tar.gz -C dist server seed-admin
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: api-binaries
+          path: dist/api-binaries.tar.gz
+          if-no-files-found: error
+          retention-days: 3

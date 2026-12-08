@@ -133,7 +133,8 @@ Ports and URLs are hardcoded on purpose. When renaming the project, update:
 | Command | Description |
 | --- | --- |
 | `bun run dev` | Start API, web and admin |
-| `bun run build` | Build web and admin |
+| `bun run build` | Build web, admin and API binaries |
+| `bun run build:api` | Compile API and seed binaries |
 | `bun run start` | Start API, web and admin after a build |
 | `bun run check` | Type-check server, web and admin |
 | `bun run test` | Run unit tests |
@@ -153,6 +154,33 @@ Ports and URLs are hardcoded on purpose. When renaming the project, update:
 
 `bun run test` runs the schema and treaty unit tests. They do not need a
 database. CI runs the same tests together with `check`, `lint` and `build`.
+
+## CI/CD
+
+CI runs on push to `main` and on pull requests:
+
+- installs dependencies with a frozen lockfile;
+- generates Prisma and Zod;
+- runs `check`, `lint` and `test`;
+- builds web and admin;
+- compiles `dist/server` and `dist/seed-admin`;
+- uploads `api-binaries.tar.gz`.
+
+This is **not a full CI/CD pipeline**. It does not:
+
+- deploy anywhere;
+- build or push Docker images;
+- run production database migrations;
+- manage secrets, domains or TLS;
+- configure monitoring, logs or backups.
+
+Before production:
+
+- set a real `BETTER_AUTH_SECRET`;
+- use a managed Postgres and run `bun run db:deploy`;
+- start `dist/server` and `dist/seed-admin`;
+- build and run web and admin standalone;
+- add a reverse proxy, TLS, rate limiting, security headers, logging and backups.
 
 ## Project structure
 
