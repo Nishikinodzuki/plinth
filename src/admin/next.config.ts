@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   output: "standalone",
   outputFileTracingRoot: path.join(process.cwd(), "../.."),
+  agentRules: false,
   turbopack: {
     rules: {
       "*.css": {
