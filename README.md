@@ -17,7 +17,6 @@ A typed full-stack base for Bun, Elysia 2 and Next.js.
 - **Auth already wired.** better-auth with the Prisma adapter, admin plugin, seeded admin, protected internal routes and sign-up disabled by default.
 - **Two real Next apps.** A public site and an admin panel share the same typed API client. No duplicated request types.
 - **Note CRUD as a blueprint.** One feature is wired end to end: model, migration, Zod validation, repository/service, public and internal routes, admin UI and public page. Copy the pattern.
-- **Minimal infrastructure.** Only Postgres locally. No S3, mail, captcha, deploy or CI. Env is just DB + BETTER_AUTH; ports and URLs are explicit in code.
 - **Template-ready.** Rename the `@plinth/*` scope, site constants, database name and ports, remove the Note demo, and start building.
 - **Modern stack.** Bun 1.4.5, Elysia 2 rc.7, Prisma 7, Zod 4, Next 16, React 19, Tailwind 4.
 
@@ -164,13 +163,15 @@ CI runs on push to `main` and on pull requests:
 - runs `check`, `lint` and `test`;
 - builds web and admin;
 - compiles `dist/server` and `dist/seed-admin`;
+- runs `db:deploy` against a Postgres service;
+- starts the compiled API binary and checks `/api/health` and `/api/health/db`;
 - uploads `api-binaries.tar.gz`.
 
 This is **not a full CI/CD pipeline**. It does not:
 
 - deploy anywhere;
 - build or push Docker images;
-- run production database migrations;
+- run migrations against your production database;
 - manage secrets, domains or TLS;
 - configure monitoring, logs or backups.
 
@@ -407,6 +408,8 @@ See [Adding a feature](#adding-a-feature) for the full checklist.
 
 | Method | Path | Auth | Description |
 | --- | --- | --- | --- |
+| `GET` | `/api/health` | No | Liveness check |
+| `GET` | `/api/health/db` | No | Database readiness check |
 | `GET` | `/api/notes` | No | Published notes |
 | `GET` | `/api/notes/:id` | No | Published note by id |
 | `GET` | `/api/internal/notes` | Yes | All notes |

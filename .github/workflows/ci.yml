@@ -39,6 +39,25 @@ jobs:
   build:
     needs: test
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: plinth
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d plinth"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/plinth
+      BETTER_AUTH_SECRET: test-secret
+      BETTER_AUTH_URL: http://localhost:3000
+      BETTER_AUTH_TRUSTED_ORIGINS: http://localhost:3000,http://localhost:3001,http://localhost:3002
     steps:
       - uses: actions/checkout@v7
 
@@ -58,6 +77,32 @@ jobs:
       - run: bun run build:web
       - run: bun run build:admin
       - run: bun run build:api
+      - run: bun run db:deploy
+
+      - name: Smoke test API binary
+        run: |
+          set -euo pipefail
+          ./dist/server > server.log 2>&1 &
+          PID=$!
+          trap 'kill $PID 2>/dev/null || true; wait $PID 2>/dev/null || true' EXIT
+
+          ready=0
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3001/api/health >/dev/null; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+
+          if [ "$ready" != "1" ]; then
+            echo "Server did not start"
+            cat server.log
+            exit 1
+          fi
+
+          curl -fsS http://127.0.0.1:3001/api/health
+          curl -fsS http://127.0.0.1:3001/api/health/db
 
       - name: Pack API binaries
         run: tar -czf dist/api-binaries.tar.gz -C dist server seed-admin
