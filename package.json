@@ -30,11 +30,17 @@
     "start:admin": "cd src/admin && bun run start",
     "build:web": "cd src/web && bun run build",
     "build:admin": "cd src/admin && bun run build",
+    "build": "bun run build:web && bun run build:admin",
+    "check": "bun check src/server/index.ts && bun check src/web/app/page.tsx && bun check src/admin/app/page.tsx",
+    "lint:web": "cd src/web && bun run lint",
+    "lint:admin": "cd src/admin && bun run lint",
+    "lint": "bun run lint:web && bun run lint:admin",
     "db:up": "docker compose up -d postgres",
     "db:down": "docker compose down",
     "db:reset": "docker compose down -v && docker compose up -d postgres",
     "db:generate": "cd src/libs/db && bun run generate",
     "db:migrate": "cd src/libs/db && bun run migrate",
+    "db:deploy": "cd src/libs/db && bun run deploy",
     "db:studio": "cd src/libs/db && bun run studio",
     "admin:seed": "bun src/server/seed-admin.ts"
   }

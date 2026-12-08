@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="123" height="20" role="img" aria-label="Next.js: 16.4.6">
+<title>Next.js: 16.4.6</title>
+<linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/><stop offset="1" stop-opacity=".1"/></linearGradient>
+<clipPath id="r"><rect width="123" height="20" rx="3" fill="#fff"/></clipPath>
+<g clip-path="url(#r)"><rect width="74" height="20" fill="#555"/><rect x="74" width="49" height="20" fill="#000000"/><rect width="123" height="20" fill="url(#s)"/></g>
+<circle cx="10" cy="10" r="7" fill="#fff"/>
+<g fill="#000000" transform="translate(5,5) scale(0.4166666666666667)"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></g>
+<g fill="#fff" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+<text text-anchor="start" x="21" y="14">Next.js</text>
+<text text-anchor="middle" x="98.5" y="14">16.4.6</text>
+</g></svg>
