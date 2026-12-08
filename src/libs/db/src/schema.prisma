@@ -33,6 +33,7 @@ model User {
     banExpires    DateTime?
     sessions      Session[]
     accounts      Account[]
+    notes         Note[]
 
     @@unique([email])
     @@map("user")
@@ -92,8 +93,11 @@ model Note {
     title     String
     body      String
     published Boolean  @default(false)
+    authorId  String
+    author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
 
     @@index([published, createdAt])
+    @@index([authorId])
 }
